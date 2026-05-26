@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@angular/cli": "^21.2.12",
     "@nestjs/mapped-types": "*",
     "@types/multer": "^2.1.0",
     "multer": "^2.1.1"

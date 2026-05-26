@@ -77,6 +77,28 @@ export class App implements OnInit {
     }
   }
 
+  // Retorna a URL da imagem para ser exibida
+  obterURLImagem(filename: string): string {
+    return `http://localhost:3000/files/${filename}`;
+  }
+
+  // Faz download da imagem
+  baixarImagem(filename: string) {
+    const url = this.obterURLImagem(filename);
+    fetch(url)
+      .then(response => response.blob())
+      .then(blob => {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(link.href);
+      })
+      .catch(() => {
+        this.exibirErro('Erro ao baixar o arquivo.');
+      });
+  }
+
   // Funções auxiliares para mostrar mensagens por 3 segundos
   private exibirSucesso(msg: string) {
     this.mensagemSucesso = msg;
